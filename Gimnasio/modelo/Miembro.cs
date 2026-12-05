@@ -23,7 +23,7 @@ public abstract class Miembro
             if (value < 12 || value > 80)
                 throw new ArgumentOutOfRangeException(nameof(value), "-LA EDAD DEBE DE SER ENTRE 12 Y 80");
             _edad = value;
-        }
+        } 
     }
 
     private DateTime _fechaInscripcion;
@@ -39,7 +39,7 @@ public abstract class Miembro
     }
 
 
-    protected Miembro(string nombre, int edad , DateTime fechaInscripcion)
+    protected Miembro(string nombre, int edad, DateTime fechaInscripcion)
     {
         Nombre = nombre;
         Edad = edad;
@@ -48,5 +48,13 @@ public abstract class Miembro
 
 
     public abstract decimal CalcularCuota(TipoPlan plan);
+
+    protected decimal CalcularTotal(decimal precioMensual, TipoPlan plan) => plan switch
+    {
+        TipoPlan.Mensual => precioMensual,
+        TipoPlan.Trimestral => precioMensual * 3 * 0.95m,
+        TipoPlan.Anual => precioMensual * 12 * 0.90m,
+        _ => throw new ArgumentOutOfRangeException(nameof(plan), "Tipo de plan no válido.")
+    };
 
 }

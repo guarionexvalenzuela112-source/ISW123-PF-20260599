@@ -1,0 +1,20 @@
+﻿using System;
+
+    public class MiembroRegular : Miembro
+    {
+
+        private const decimal PrecioMensual = 1500m;
+        public MiembroRegular(string nombre, int edad, DateTime fechaInscripcion) : base(nombre, edad, fechaInscripcion)
+        {
+        }
+
+    public override decimal CalcularCuota(TipoPlan plan) => CalcularTotal(PrecioMensual, plan);
+     
+      
+
+
+       
+        
+    }
+ 
+
