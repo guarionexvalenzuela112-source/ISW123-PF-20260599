@@ -21,9 +21,9 @@ public abstract class Miembro
         set
         {
             if (value < 12 || value > 80)
-                throw new ArgumentOutOfRangeException(nameof(value), "la edad debe de estar entre 12 y 80.");
+                throw new ArgumentOutOfRangeException(nameof(value), "-LA EDAD DEBE DE SER ENTRE 12 Y 80");
             _edad = value;
-        }
+        } 
     }
 
     private DateTime _fechaInscripcion;
@@ -32,13 +32,29 @@ public abstract class Miembro
         get => _fechaInscripcion;
         set
         {
-            if (value.Date > DateTime.Today )
+            if (value.Date > DateTime.Today)
                 throw new ArgumentOutOfRangeException(nameof(value), "la fecha de inscripción no puede ser en el futuro.");
             _fechaInscripcion = value;
         }
     }
 
+
+    protected Miembro(string nombre, int edad, DateTime fechaInscripcion)
+    {
+        Nombre = nombre;
+        Edad = edad;
+        FechaInscripcion = fechaInscripcion;
+    }
+
+
     public abstract decimal CalcularCuota(TipoPlan plan);
 
+    protected decimal CalcularTotal(decimal precioMensual, TipoPlan plan) => plan switch
+    {
+        TipoPlan.Mensual => precioMensual,
+        TipoPlan.Trimestral => precioMensual * 3 * 0.95m,
+        TipoPlan.Anual => precioMensual * 12 * 0.90m,
+        _ => throw new ArgumentOutOfRangeException(nameof(plan), "Tipo de plan no válido.")
+    };
 
 }
