@@ -39,11 +39,12 @@ public abstract class Miembro
     }
 
 
-    protected Miembro(string nombre, int edad, DateTime fechaInscripcion)
+    protected Miembro(string nombre, int edad, DateTime fechaInscripcion, TipoPlan plan)
     {
         Nombre = nombre;
         Edad = edad;
         FechaInscripcion = fechaInscripcion;
+        Plan = plan;
     }
 
 
@@ -56,5 +57,7 @@ public abstract class Miembro
         TipoPlan.Anual => precioMensual * 12 * 0.90m,
         _ => throw new ArgumentOutOfRangeException(nameof(plan), "Tipo de plan no válido.")
     };
+
+    public TipoPlan Plan{ get; set; } 
 
 }

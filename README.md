@@ -15,7 +15,8 @@ El plan trimestral tiene 5% de descuento, para regular y premium.
 
 El plan anual tiene 10% de descuento, para regular y premium.
 
-El miembro regular tiene entrenador solo durante el primer mes desde su inscripción.
+El miembro regular tiene entrenador solo durante el primer mes desde su inscripción,
+el entrenador dura hasta el día en que se cumple el mes .
 
 El miembro premium tiene entrenador 5 días a la semana y 2 clases por semana (8 al mes) mientras mantenga la suscripción.
 
