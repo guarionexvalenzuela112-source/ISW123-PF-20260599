@@ -1,6 +1,5 @@
 ﻿using System;
-public abstract class Miembro
-
+public abstract class Miembro : IVencible
 {
     private string _nombre;
     public string Nombre
@@ -37,13 +36,14 @@ public abstract class Miembro
             _fechaInscripcion = value;
         }
     }
+    public TipoPlan Plan { get; set; }
 
-
-    protected Miembro(string nombre, int edad, DateTime fechaInscripcion)
+    protected Miembro(string nombre, int edad, DateTime fechaInscripcion, TipoPlan plan)
     {
         Nombre = nombre;
         Edad = edad;
         FechaInscripcion = fechaInscripcion;
+        Plan = plan;
     }
 
 
@@ -56,5 +56,10 @@ public abstract class Miembro
         TipoPlan.Anual => precioMensual * 12 * 0.90m,
         _ => throw new ArgumentOutOfRangeException(nameof(plan), "Tipo de plan no válido.")
     };
+
+    public DateTime FechaVencimiento => FechaInscripcion.AddMonths(Plan.Meses());
+
+    public bool EstaVencida => DateTime.Today > FechaVencimiento;
+ 
 
 }
