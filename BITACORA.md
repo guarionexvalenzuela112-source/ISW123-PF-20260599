@@ -18,3 +18,22 @@
 - y solo hay que definir el precio de la mensualidad como constante asi cada clase calcula en base al precio de su mensualidad
 - 
 - Commit: creacion de la clase miembroPRIMIUM y de miembroRegular tambien cree el metodo calcularTotal
+
+## 2026-12-09 . 2 h 15 min
+- Hice: Agregué FechaVencimiento y EstaVencida a Miembro.
+Creé la interfaz IVencible y la apliqué a Miembro.
+Implementé IComparable para ordenar miembros por vencimiento.
+Creé RegistroMiembros, que guarda miembros y se puede recorrer con foreach (IEnumerable).
+Creé la excepción propia SuscripcionVencidaException y el método RegistrarEntrada, que la lanza.
+Agregué el evento EntradaRechazada.
+
+- Problema:La propiedad Plan quedó duplicada en Miembro.
+- 
+- Cómo lo resolví: Borre la copia del final y deje la de arriba. El contador volvió a 0.
+- Commit: Agrego vencimiento y EstaVencida a Miembro
+Agrego la interfaz IVencible
+Agrego IComparable a Miembro
+Agrego RegistroMiembros con IEnumerable
+Agrego SuscripcionVencidaException
+Agrego RegistrarEntrada que lanza SuscripcionVencidaException
+Agrego el evento EntradaRechazada
