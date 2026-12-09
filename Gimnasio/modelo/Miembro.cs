@@ -37,7 +37,7 @@ public abstract class Miembro
             _fechaInscripcion = value;
         }
     }
-
+    public TipoPlan Plan { get; set; }
 
     protected Miembro(string nombre, int edad, DateTime fechaInscripcion, TipoPlan plan)
     {
@@ -58,6 +58,9 @@ public abstract class Miembro
         _ => throw new ArgumentOutOfRangeException(nameof(plan), "Tipo de plan no válido.")
     };
 
-    public TipoPlan Plan{ get; set; } 
+    public DateTime FechaVencimiento => FechaInscripcion.AddMonths(Plan.Meses());
+
+    public bool EstaVencida => DateTime.Today > FechaVencimiento;
+ 
 
 }
