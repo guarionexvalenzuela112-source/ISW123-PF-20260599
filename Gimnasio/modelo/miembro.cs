@@ -1,5 +1,5 @@
 ﻿using System;
-public abstract class Miembro : IVencible
+public abstract class Miembro : IVencible, IComparable<Miembro>
 {
     private string _nombre;
     public string Nombre
@@ -60,6 +60,7 @@ public abstract class Miembro : IVencible
     public DateTime FechaVencimiento => FechaInscripcion.AddMonths(Plan.Meses());
 
     public bool EstaVencida => DateTime.Today > FechaVencimiento;
- 
+
+    public int CompareTo(Miembro otro) => FechaVencimiento.CompareTo(otro.FechaVencimiento);
 
 }
