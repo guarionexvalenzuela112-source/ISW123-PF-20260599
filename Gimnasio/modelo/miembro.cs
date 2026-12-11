@@ -2,7 +2,10 @@
 public abstract class Miembro : IVencible, IComparable<Miembro>
 {
     private string _nombre;
+
+    [Columna("Nombre del Miembro")]
     public string Nombre
+
     {
         get => _nombre;
         set
@@ -14,6 +17,7 @@ public abstract class Miembro : IVencible, IComparable<Miembro>
     }
 
     private int _edad;
+    [Columna("Edad del Miembro")]
     public int Edad
     {
         get => _edad;
@@ -26,17 +30,19 @@ public abstract class Miembro : IVencible, IComparable<Miembro>
     }
 
     private DateTime _fechaInscripcion;
+    [Columna("Fecha de Inscripción miembro")]
     public DateTime FechaInscripcion
     {
         get => _fechaInscripcion;
         set
         {
             if (value.Date > DateTime.Today)
-                throw new ArgumentOutOfRangeException(nameof(value), "la fecha de inscripción no puede ser en el futuro.");
+                throw new ArgumentOutOfRangeException(nameof(value), "la fecha de inscripcion no puede ser en el futuro.");
             _fechaInscripcion = value;
         }
     }
     public TipoPlan Plan { get; set; }
+
 
     protected Miembro(string nombre, int edad, DateTime fechaInscripcion, TipoPlan plan)
     {

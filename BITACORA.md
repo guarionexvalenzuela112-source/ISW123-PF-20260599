@@ -37,3 +37,19 @@ Agrego RegistroMiembros con IEnumerable
 Agrego SuscripcionVencidaException
 Agrego RegistrarEntrada que lanza SuscripcionVencidaException
 Agrego el evento EntradaRechazada
+
+## 2026-12-10 · 2h 3min 
+- Hice:Terminé RegistroAvisos, el primer suscriptor del evento EntradaRechazada.
+Creé el record Pago.
+Creé el Repositorio<T> genérico, con un método para filtrar mediante una expresión lambda, y lo probé con pagos desde el formulario.
+Creé el atributo ColumnaAttribute y empecé a marcar las propiedades de Miembro con [Columna(...)].
+
+- Problema: Al crear ColumnaAttribute, escribí [AttributeUsage(AttributeTargets.Property)] encima de la propiedad Titulo, dentro de la clase.
+- 
+- Cómo lo resolví: Al crear ColumnaAttribute, escribí [AttributeUsage(AttributeTargets.Property)] encima de la propiedad Titulo, dentro de la clase.
+- 
+- Commit: Agrego RegistroAvisos como suscriptor del evento
+Agrego el record Pago
+Agrego Repositorio genérico con filtro por lambda
+Agrego el atributo Columna
+Marco las propiedades de Miembro con [Columna]

@@ -23,7 +23,20 @@ public class RegistroMiembros : IEnumerable<Miembro>
             EntradaRechazada?.Invoke(this, new EntradaRechazadaEventArgs(miembro));
             throw new SuscripcionVencidaException($"La suscripción de {miembro.Nombre} está vencida.");
         }
+   
+    }
+
+    public List<Miembro> BuscarPorNombre(string texto)
+    {
+        var resultado = new List<Miembro>();
+        foreach (var miembro in _miembros)
+        {
+            if (miembro.Nombre.Contains(texto, StringComparison.OrdinalIgnoreCase))
+                resultado.Add(miembro);
+        }
+        return resultado;
     }
 }
+
 
   
