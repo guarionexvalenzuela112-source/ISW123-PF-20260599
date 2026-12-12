@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 public class Repositorio<T>
 {
+    public int Cantidad => _elementos.Count;
     private readonly List<T> _elementos = new();
 
     public void Poner(T elemento) => _elementos.Add(elemento);

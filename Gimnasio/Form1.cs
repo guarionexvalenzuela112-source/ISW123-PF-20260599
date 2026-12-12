@@ -9,6 +9,7 @@ namespace Gimnasio
     {
         private readonly RegistroMiembros _registro = new();
         private CancellationTokenSource? _cts;
+        private readonly Repositorio<Pago> _pagos = new();   
         private readonly RegistroAvisos _avisos;
         public Form1()
         {
@@ -123,6 +124,23 @@ namespace Gimnasio
         private void progressBar1_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnPago_Click(object sender, EventArgs e)
+        {
+          
+            if (lstMiembros.SelectedItem is not Miembro miembro)
+            {
+                MessageBox.Show("Selecciona un miembro de la lista.");
+                return;
+            }
+
+            var pago = new Pago(miembro.Nombre, miembro.CalcularCuota(miembro.Plan), DateTime.Today, miembro.Plan);
+            _pagos.Poner(pago);
+
+            var grandes = _pagos.Buscar(p => p.Monto > 5000m);
+            lblPagos.Text = $"Pagos registrados: {_pagos.Cantidad}. Mayores a RD$5,000: {grandes.Count}";
+            MessageBox.Show($"Pagos registrados: {_pagos.Cantidad}. Mayores a RD$5,000: {grandes.Count}", "Pagos");
         }
     }
 
