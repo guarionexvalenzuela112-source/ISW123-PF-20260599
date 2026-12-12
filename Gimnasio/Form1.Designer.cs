@@ -43,6 +43,9 @@
             label5 = new Label();
             cmbTipo = new ComboBox();
             label1 = new Label();
+            btnEntrada = new Button();
+            lblAviso = new Label();
+            btnReporte = new Button();
             ((System.ComponentModel.ISupportInitialize)numEdad).BeginInit();
             SuspendLayout();
             // 
@@ -64,7 +67,7 @@
             // 
             dtpInscripcion.Location = new Point(137, 139);
             dtpInscripcion.Name = "dtpInscripcion";
-            dtpInscripcion.Size = new Size(250, 27);
+            dtpInscripcion.Size = new Size(270, 27);
             dtpInscripcion.TabIndex = 2;
             // 
             // cmbPlan
@@ -100,6 +103,7 @@
             txtBuscar.Name = "txtBuscar";
             txtBuscar.Size = new Size(125, 27);
             txtBuscar.TabIndex = 6;
+            txtBuscar.TextChanged += txtBuscar_TextChanged;
             // 
             // lblNombre
             // 
@@ -164,11 +168,42 @@
             label1.TabIndex = 13;
             label1.Text = "Tipo de Miembro";
             // 
+            // btnEntrada
+            // 
+            btnEntrada.Location = new Point(303, 244);
+            btnEntrada.Name = "btnEntrada";
+            btnEntrada.Size = new Size(154, 29);
+            btnEntrada.TabIndex = 14;
+            btnEntrada.Text = "Registrar entrada";
+            btnEntrada.UseVisualStyleBackColor = true;
+            btnEntrada.Click += btnEntrada_Click;
+            // 
+            // lblAviso
+            // 
+            lblAviso.AutoSize = true;
+            lblAviso.Location = new Point(495, 244);
+            lblAviso.Name = "lblAviso";
+            lblAviso.Size = new Size(0, 20);
+            lblAviso.TabIndex = 15;
+            // 
+            // btnReporte
+            // 
+            btnReporte.Location = new Point(561, 193);
+            btnReporte.Name = "btnReporte";
+            btnReporte.Size = new Size(94, 25);
+            btnReporte.TabIndex = 16;
+            btnReporte.Text = "Reporte";
+            btnReporte.UseVisualStyleBackColor = true;
+            btnReporte.Click += btnReporte_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnReporte);
+            Controls.Add(lblAviso);
+            Controls.Add(btnEntrada);
             Controls.Add(label1);
             Controls.Add(cmbTipo);
             Controls.Add(label5);
@@ -184,7 +219,6 @@
             Controls.Add(numEdad);
             Controls.Add(txtNombre);
             Name = "Form1";
-            Text = "Form1";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)numEdad).EndInit();
             ResumeLayout(false);
@@ -208,5 +242,8 @@
         private Label label5;
         private ComboBox cmbTipo;
         private Label label1;
+        private Button btnEntrada;
+        private Label lblAviso;
+        private Button btnReporte;
     }
 }

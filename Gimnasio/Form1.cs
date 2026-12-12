@@ -3,24 +3,53 @@ namespace Gimnasio
     public partial class Form1 : Form
     {
         private readonly RegistroMiembros _registro = new();
+        private readonly RegistroAvisos _avisos;
         public Form1()
         {
             InitializeComponent();
             cmbPlan.DataSource = Enum.GetValues(typeof(TipoPlan));
             cmbTipo.Items.AddRange(new object[] { "Regular", "Premium" });
             cmbTipo.SelectedIndex = 0;
+            _avisos = new RegistroAvisos(_registro);
+            _registro.EntradaRechazada += MostrarAvisoEnPantalla;
         }
 
 
+        private void MostrarAvisoEnPantalla(object? sender, EntradaRechazadaEventArgs e)
+            => lblAviso.Text = $"Aviso: entrada rechazada para {e.MiembroRechazado.Nombre}";
+
+        private void btnEntrada_Click(object sender, EventArgs e)
+        {
+            if (lstMiembros.SelectedItem is not Miembro miembro)
+            {
+                MessageBox.Show("Selecciona un miembro de la lista.");
+                return;
+            }
+            try
+            {
+
+
+                _registro.RegistrarEntrada(miembro);
+                MessageBox.Show($"Entrada registrada: {miembro.Nombre}");
+
+            }
+
+            catch (SuscripcionVencidaException ex)
+            {
+                MessageBox.Show(ex.Message, "Suscripción vencida");
+            }
+
+        }
+
         private void Form1_Load(object sender, EventArgs e)
         {
-            
+
         }
         private void MostrarMiembros()
         {
             lstMiembros.Items.Clear();
             foreach (var miembro in _registro)
-                lstMiembros.Items.Add($"{miembro.Nombre} · {miembro.GetType().Name} · vence {miembro.FechaVencimiento:d}");
+                lstMiembros.Items.Add(miembro);
         }
         private void btnAgregar_Click(object sender, EventArgs e)
         {
@@ -44,6 +73,18 @@ namespace Gimnasio
                 MessageBox.Show(ex.Message, "Dato inválido");
             }
 
+        }
+
+        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            lstMiembros.Items.Clear();
+            foreach (var miembro in _registro.BuscarPorNombre(txtBuscar.Text))
+                lstMiembros.Items.Add(miembro);
+        }
+
+        private void btnReporte_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(Reportes.Generar(_registro));
         }
     }
 }

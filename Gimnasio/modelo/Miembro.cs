@@ -69,4 +69,5 @@ public abstract class Miembro : IVencible, IComparable<Miembro>
 
     public int CompareTo(Miembro otro) => FechaVencimiento.CompareTo(otro.FechaVencimiento);
 
+    public override string ToString() => $"{Nombre} · {GetType().Name} · vence {FechaVencimiento:d}";
 }
