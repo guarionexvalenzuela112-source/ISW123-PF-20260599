@@ -1,5 +1,6 @@
-using System.Threading;
 using System.Globalization;
+using System.Text;
+using System.Threading;
 
 namespace Gimnasio
 
@@ -89,7 +90,12 @@ namespace Gimnasio
 
         private void btnReporte_Click(object sender, EventArgs e)
         {
-            MessageBox.Show(Reportes.Generar(_registro));
+            var sb = new StringBuilder(Reportes.Generar(_registro));
+            sb.AppendLine();
+            sb.AppendLine("Miembros por plan:");
+            foreach (var par in _registro.ContarPorPlan())
+                sb.AppendLine($"{par.Key}: {par.Value}");
+            MessageBox.Show(sb.ToString());
         }
 
         private async void btnCuotas_Click(object sender, EventArgs e)

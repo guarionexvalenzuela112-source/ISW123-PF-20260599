@@ -35,6 +35,18 @@ public class RegistroMiembros : IEnumerable<Miembro>
                 resultado.Add(miembro);
         }
         return resultado;
+
+    }
+
+    public Dictionary<TipoPlan, int> ContarPorPlan()
+    {
+        var conteo = new Dictionary<TipoPlan, int>();
+        foreach (var miembro in _miembros)
+        {
+            conteo.TryGetValue(miembro.Plan, out int actual);
+            conteo[miembro.Plan] = actual + 1;
+        }
+        return conteo;
     }
 }
 
