@@ -11,6 +11,7 @@ namespace Gimnasio
         private CancellationTokenSource? _cts;
         private readonly Repositorio<Pago> _pagos = new();   
         private readonly RegistroAvisos _avisos;
+        private readonly GimnasioDb _db = new();
         public Form1()
         {
             InitializeComponent();
@@ -19,8 +20,21 @@ namespace Gimnasio
             cmbTipo.SelectedIndex = 0;
             _avisos = new RegistroAvisos(_registro);
             _registro.EntradaRechazada += MostrarAvisoEnPantalla;
+            CargarDesdeBd();
         }
-
+        private void CargarDesdeBd()
+        {
+            foreach (var f in _db.Listar())
+            {
+                var plan = Enum.Parse<TipoPlan>(f.Plan);
+                Miembro m = f.Tipo == "Premium"
+                    ? new MiembroPremium(f.Nombre, f.Edad, f.FechaInscripcion, plan)
+                    : new MiembroRegular(f.Nombre, f.Edad, f.FechaInscripcion, plan);
+                m.Id = f.Id;
+                _registro.Agregar(m);
+            }
+            MostrarMiembros();
+        }
 
         private void MostrarAvisoEnPantalla(object? sender, EntradaRechazadaEventArgs e)
             => lblAviso.Text = $"Aviso: entrada rechazada para {e.MiembroRechazado.Nombre}";
@@ -34,15 +48,13 @@ namespace Gimnasio
             }
             try
             {
-
-
                 _registro.RegistrarEntrada(miembro);
+                _db.RegistrarEntrada(miembro.Id, true);
                 MessageBox.Show($"Entrada registrada: {miembro.Nombre}");
-
             }
-
             catch (SuscripcionVencidaException ex)
             {
+                _db.RegistrarEntrada(miembro.Id, false);
                 MessageBox.Show(ex.Message, "Suscripción vencida");
             }
 
@@ -69,6 +81,8 @@ namespace Gimnasio
                     _ => throw new InvalidOperationException("Tipo de miembro no válido.")
                 };
                 _registro.Agregar(miembro);
+                miembro.Id = _db.GuardarMiembro(miembro.Nombre, miembro.Edad, miembro.FechaInscripcion,
+                                                miembro.Plan.ToString(), cmbTipo.Text);
                 MostrarMiembros();
             }
             catch (ArgumentOutOfRangeException ex)
@@ -137,6 +151,7 @@ namespace Gimnasio
 
             var pago = new Pago(miembro.Nombre, miembro.CalcularCuota(miembro.Plan), DateTime.Today, miembro.Plan);
             _pagos.Poner(pago);
+            _db.RegistrarPago(miembro.Id, pago.Monto, DateTime.Today, miembro.Plan.ToString());
 
             var grandes = _pagos.Buscar(p => p.Monto > 5000m);
             lblPagos.Text = $"Pagos registrados: {_pagos.Cantidad}. Mayores a RD$5,000: {grandes.Count}";

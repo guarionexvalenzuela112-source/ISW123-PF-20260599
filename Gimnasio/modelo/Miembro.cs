@@ -43,6 +43,7 @@ public abstract class Miembro : IVencible, IComparable<Miembro>
     }
     public TipoPlan Plan { get; set; }
 
+    public long Id { get; set; }
 
     protected Miembro(string nombre, int edad, DateTime fechaInscripcion, TipoPlan plan)
     {
