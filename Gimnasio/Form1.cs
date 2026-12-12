@@ -1,8 +1,13 @@
+using System.Threading;
+using System.Globalization;
+
 namespace Gimnasio
+
 {
     public partial class Form1 : Form
     {
         private readonly RegistroMiembros _registro = new();
+        private CancellationTokenSource? _cts;
         private readonly RegistroAvisos _avisos;
         public Form1()
         {
@@ -86,5 +91,34 @@ namespace Gimnasio
         {
             MessageBox.Show(Reportes.Generar(_registro));
         }
+
+        private async void btnCuotas_Click(object sender, EventArgs e)
+        {
+            _cts = new CancellationTokenSource();
+            var progreso = new Progress<int>(valor => barra.Value = valor);
+            btnCuotas.Enabled = false;
+            try
+            {
+                var total = await new ProcesadorCuotas().ProcesarCuotasAsync(new List<Miembro>(_registro), progreso, _cts.Token);
+                lblTotal.Text = $"Total de cuotas: {total.ToString("C", new CultureInfo("es-DO"))}";
+            }
+            catch (OperationCanceledException)
+            {
+                lblTotal.Text = "Cálculo cancelado.";
+            }
+            finally
+            {
+                btnCuotas.Enabled = true;
+            }
+        }
+
+        private void btnCancelar_Click(object sender, EventArgs e) => _cts?.Cancel();
+
+        private void progressBar1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
+
+
 }

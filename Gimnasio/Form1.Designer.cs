@@ -46,6 +46,10 @@
             btnEntrada = new Button();
             lblAviso = new Label();
             btnReporte = new Button();
+            barra = new ProgressBar();
+            btnCancelar = new Button();
+            btnCuotas = new Button();
+            lblTotal = new Label();
             ((System.ComponentModel.ISupportInitialize)numEdad).BeginInit();
             SuspendLayout();
             // 
@@ -81,7 +85,7 @@
             // 
             // btnAgregar
             // 
-            btnAgregar.Location = new Point(41, 301);
+            btnAgregar.Location = new Point(168, 288);
             btnAgregar.Name = "btnAgregar";
             btnAgregar.Size = new Size(94, 29);
             btnAgregar.TabIndex = 4;
@@ -196,11 +200,51 @@
             btnReporte.UseVisualStyleBackColor = true;
             btnReporte.Click += btnReporte_Click;
             // 
+            // barra
+            // 
+            barra.Location = new Point(12, 339);
+            barra.Name = "barra";
+            barra.Size = new Size(250, 29);
+            barra.TabIndex = 17;
+            barra.Click += progressBar1_Click;
+            // 
+            // btnCancelar
+            // 
+            btnCancelar.Location = new Point(205, 397);
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(94, 30);
+            btnCancelar.TabIndex = 18;
+            btnCancelar.Text = "Cancelar";
+            btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click;
+            // 
+            // btnCuotas
+            // 
+            btnCuotas.Location = new Point(12, 398);
+            btnCuotas.Name = "btnCuotas";
+            btnCuotas.Size = new Size(161, 29);
+            btnCuotas.TabIndex = 19;
+            btnCuotas.Text = "Calcular cuotas";
+            btnCuotas.UseVisualStyleBackColor = true;
+            btnCuotas.Click += btnCuotas_Click;
+            // 
+            // lblTotal
+            // 
+            lblTotal.AutoSize = true;
+            lblTotal.Location = new Point(315, 348);
+            lblTotal.Name = "lblTotal";
+            lblTotal.Size = new Size(0, 20);
+            lblTotal.TabIndex = 20;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(800, 558);
+            Controls.Add(lblTotal);
+            Controls.Add(btnCuotas);
+            Controls.Add(btnCancelar);
+            Controls.Add(barra);
             Controls.Add(btnReporte);
             Controls.Add(lblAviso);
             Controls.Add(btnEntrada);
@@ -245,5 +289,9 @@
         private Button btnEntrada;
         private Label lblAviso;
         private Button btnReporte;
+        private ProgressBar barra;
+        private Button btnCancelar;
+        private Button btnCuotas;
+        private Label lblTotal;
     }
 }
